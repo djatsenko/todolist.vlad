@@ -1,0 +1,168 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', 'Candara', 'Trebuchet MS', sans-serif;
+    background: linear-gradient(180deg, #021f3f 0%, #043a69 45%, #085f95 100%);
+    color: #e8f6ff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    left: -20%;
+    width: 140%;
+    border-radius: 42%;
+    pointer-events: none;
+}
+
+body::before {
+    bottom: -145px;
+    height: 340px;
+    opacity: 0.48;
+    z-index: -2;
+    background: radial-gradient(circle at 50% 35%, rgba(189, 241, 255, 0.95), rgba(79, 187, 249, 0.3) 62%, transparent 78%);
+    animation: oceanWaveA 8.5s ease-in-out infinite;
+    filter: blur(1px);
+}
+
+body::after {
+    bottom: -205px;
+    height: 390px;
+    opacity: 0.36;
+    z-index: -1;
+    background: radial-gradient(circle at 45% 38%, rgba(146, 227, 255, 0.9), rgba(51, 141, 221, 0.3) 58%, transparent 80%);
+    animation: oceanWaveB 11s ease-in-out infinite;
+}
+
+#root {
+    position: relative;
+    z-index: 1;
+}
+
+.App {
+    position: relative;
+    min-height: 100vh;
+    z-index: 1;
+}
+
+.App::before {
+    content: '';
+    position: fixed;
+    left: -18%;
+    bottom: -120px;
+    width: 136%;
+    height: 250px;
+    border-radius: 44%;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.26;
+    background: radial-gradient(circle at 48% 35%, rgba(210, 246, 255, 0.95), rgba(95, 197, 255, 0.32) 58%, transparent 76%);
+    animation: oceanWaveC 6.8s ease-in-out infinite;
+}
+
+.water-action-btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.water-action-btn::after {
+    content: "";
+    position: absolute;
+    top: -120%;
+    left: -35%;
+    width: 40%;
+    height: 280%;
+    transform: rotate(22deg);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(236, 250, 255, 0.7), rgba(255, 255, 255, 0));
+    animation: btnShimmer 4.2s linear infinite;
+    pointer-events: none;
+}
+
+.water-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(84, 197, 255, 0.32);
+    filter: brightness(1.04);
+}
+
+.water-delete-btn:hover {
+    box-shadow: 0 10px 24px rgba(255, 79, 79, 0.22);
+}
+
+@keyframes oceanWaveA {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg) scaleX(1);
+    }
+    25% {
+        transform: translateX(-10%) translateY(-10px) rotate(-2deg) scaleX(1.03);
+    }
+    50% {
+        transform: translateX(-20%) translateY(-18px) rotate(-4deg) scaleX(1.06);
+    }
+    75% {
+        transform: translateX(-8%) translateY(-8px) rotate(-1deg) scaleX(1.02);
+    }
+    100% {
+        transform: translateX(0) translateY(0) rotate(0deg) scaleX(1);
+    }
+}
+
+@keyframes oceanWaveB {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg) scaleX(1);
+    }
+    25% {
+        transform: translateX(9%) translateY(-8px) rotate(2deg) scaleX(1.02);
+    }
+    50% {
+        transform: translateX(17%) translateY(-16px) rotate(4deg) scaleX(1.05);
+    }
+    75% {
+        transform: translateX(7%) translateY(-7px) rotate(1deg) scaleX(1.02);
+    }
+    100% {
+        transform: translateX(0) translateY(0) rotate(0deg) scaleX(1);
+    }
+}
+
+@keyframes oceanWaveC {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg) scaleX(1);
+    }
+    50% {
+        transform: translateX(-12%) translateY(-14px) rotate(-3deg) scaleX(1.06);
+    }
+    100% {
+        transform: translateX(0) translateY(0) rotate(0deg) scaleX(1);
+    }
+}
+
+@keyframes btnShimmer {
+    0% {
+        left: -35%;
+    }
+    100% {
+        left: 125%;
+    }
+}
+
+.todoComponent {
+    width: 60%;
+    margin: 0 auto;
+    margin-top: 30px;
+}
+
+@media (max-width: 1024px) {
+    .todoComponent {
+        width: 80%;
+    }
+}
+
+@media (max-width: 768px) {
+    .todoComponent {
+        width: 92%;
+        margin-top: 20px;
+    }
+}

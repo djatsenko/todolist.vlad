@@ -1,0 +1,23 @@
+.register-page {
+  min-height: calc(100vh - 80px);
+  padding: 20px 0 35px;
+}
+
+.alreadyRegistered {
+  color: #e3f8ff;
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+.alreadyRegistered a {
+  color: #8de3ff;
+  text-decoration: none;
+  margin-left: 5px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.alreadyRegistered a:hover {
+  text-decoration: underline;
+  color: #d0f4ff;
+}

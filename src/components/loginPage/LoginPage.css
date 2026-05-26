@@ -1,0 +1,119 @@
+.form {
+  margin: 0 auto;
+  padding: 30px;
+  width: min(720px, 92vw);
+  border-radius: 14px;
+  margin-top: 80px;
+  background: linear-gradient(155deg, rgba(6, 30, 58, 0.92), rgba(7, 63, 109, 0.88));
+  box-shadow: 0 18px 55px rgba(4, 24, 58, 0.52);
+  border: 1px solid transparent;
+  border-image: linear-gradient(to top, rgba(93, 216, 255, 0.65), rgba(185, 240, 255, 0.45)) 1;
+  border-image-slice: 1;
+  margin-bottom: 50px;
+}
+
+
+.form h2 {
+  text-align: center;
+  font-size: 30px;
+  text-transform: uppercase;
+  color: #c8f2ff;
+  letter-spacing: 2px;
+}
+
+.form label {
+  display: block;
+  margin-top: 20px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #def6ff;
+  letter-spacing: 0.4px;
+}
+
+.form input {
+  width: 95%;
+  height: 48px;
+  margin-top: 12px;
+  padding: 5px 15px;
+  background: #ffffff;
+  border: 1px solid #443c43;
+  color: #000000;
+  border-radius: 9px;
+  font-size: 20px;
+  position: relative;
+  transition: box-shadow 0.3s ease;
+}
+
+.form input:focus {
+  outline: 2px solid #9fe7ff;
+  box-shadow: 0 0 15px rgba(116, 210, 255, 0.7);
+}
+
+
+.form button {
+  display: block;
+  width: 220px;
+  padding: 15px;
+  margin-top: 35px;
+  font-size: 17px;
+  color: #04335d;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #d7f5ff, #bcecff);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.form button:hover {
+  background: linear-gradient(90deg, #e9faff, #cef3ff);
+  color: #0a4d72;
+  transform: scale(1.02);
+  box-shadow: 0 8px 24px rgba(87, 203, 255, 0.4);
+}
+
+.form button::after {
+  content: '';
+  position: absolute;
+  top: -120%;
+  left: -35%;
+  width: 42%;
+  height: 280%;
+  transform: rotate(22deg);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(236, 250, 255, 0.7), rgba(255, 255, 255, 0));
+  animation: formBtnShimmer 4.5s linear infinite;
+  pointer-events: none;
+}
+
+.form .error {
+  color: #ff8484;
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+@keyframes formBtnShimmer {
+  0% {
+    left: -35%;
+  }
+  100% {
+    left: 125%;
+  }
+}
+
+@media (max-width: 768px) {
+  .form {
+    margin-top: 40px;
+    padding: 22px;
+  }
+
+  .form h2 {
+    font-size: 24px;
+  }
+
+  .form input {
+    width: 92%;
+    font-size: 18px;
+  }
+}
